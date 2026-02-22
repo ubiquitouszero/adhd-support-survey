@@ -1,0 +1,135 @@
+---
+import Layout from '../components/Layout.astro';
+---
+
+<Layout title="Thank You — ADHD Community Survey">
+  <section class="py-16 sm:py-24">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center">
+
+      <div class="w-16 h-16 bg-primary-100 rounded-2xl flex items-center justify-center mx-auto mb-8">
+        <span class="text-primary-600 text-3xl">&#10003;</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+        Thank you.
+      </h1>
+
+      <p class="text-lg text-slate-600 mb-2">
+        Your answers matter. They'll directly shape what gets built.
+      </p>
+      <p id="time-note" class="text-sm text-slate-400 mb-10"></p>
+
+      <!-- What Happens Next -->
+      <div class="card text-left mb-8">
+        <h2 class="font-serif text-xl font-bold text-slate-900 mb-4">What happens next</h2>
+        <ul class="space-y-3 text-slate-600">
+          <li class="flex gap-3">
+            <span class="text-primary-500 mt-1 shrink-0">1.</span>
+            <span>We collect responses from the ADHD community</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-primary-500 mt-1 shrink-0">2.</span>
+            <span>We share what we learn (anonymized, aggregated)</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-primary-500 mt-1 shrink-0">3.</span>
+            <span>We design the tool based on your actual needs, not assumptions</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-primary-500 mt-1 shrink-0">4.</span>
+            <span>If you left your email, you'll hear from us when there's something to test</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Share -->
+      <div class="card mb-8">
+        <h2 class="font-serif text-xl font-bold text-slate-900 mb-4">Share with someone who gets it</h2>
+        <p class="text-slate-600 mb-6 text-sm">
+          Know someone with ADHD who'd want a tool that actually works? Share this survey.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            id="share-linkedin"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary w-full sm:w-auto text-center"
+          >
+            Share on LinkedIn
+          </a>
+          <a
+            id="share-facebook"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary w-full sm:w-auto text-center"
+          >
+            Share on Facebook
+          </a>
+          <button
+            id="copy-link"
+            class="btn-secondary w-full sm:w-auto"
+          >
+            Copy Link
+          </button>
+        </div>
+        <p id="copy-confirm" class="text-sm text-primary-600 mt-3 hidden">Link copied!</p>
+      </div>
+
+      <a href="/" class="text-primary-600 hover:text-primary-700 font-medium text-sm">
+        &larr; Back to home
+      </a>
+    </div>
+  </section>
+
+  <script>
+    // Completion time
+    const time = sessionStorage.getItem('adhd_survey_time');
+    const timeNote = document.getElementById('time-note');
+    if (time && timeNote) {
+      const minutes = Math.floor(parseInt(time) / 60);
+      const seconds = parseInt(time) % 60;
+      timeNote.textContent = minutes > 0
+        ? `Completed in ${minutes}m ${seconds}s`
+        : `Completed in ${seconds}s`;
+    }
+
+    // Share URLs
+    const baseUrl = window.location.origin;
+    const shareText = "Help build an ADHD support tool that's actually designed by people with ADHD. Take this 5-minute survey.";
+
+    const linkedinBtn = document.getElementById('share-linkedin') as HTMLAnchorElement;
+    const facebookBtn = document.getElementById('share-facebook') as HTMLAnchorElement;
+    const copyBtn = document.getElementById('copy-link') as HTMLButtonElement;
+    const copyConfirm = document.getElementById('copy-confirm') as HTMLParagraphElement;
+
+    if (linkedinBtn) {
+      linkedinBtn.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(baseUrl)}`;
+    }
+
+    if (facebookBtn) {
+      facebookBtn.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(baseUrl)}&quote=${encodeURIComponent(shareText)}`;
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(baseUrl);
+          copyConfirm.classList.remove('hidden');
+          setTimeout(() => copyConfirm.classList.add('hidden'), 3000);
+        } catch {
+          // Fallback
+          const ta = document.createElement('textarea');
+          ta.value = baseUrl;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          copyConfirm.classList.remove('hidden');
+          setTimeout(() => copyConfirm.classList.add('hidden'), 3000);
+        }
+      });
+    }
+  </script>
+</Layout>

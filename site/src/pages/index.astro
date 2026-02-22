@@ -1,0 +1,191 @@
+---
+import Layout from '../components/Layout.astro';
+---
+
+<Layout title="ADHD Support Tool — Community Research">
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary-50 via-white to-accent-50"></div>
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 text-primary-700 rounded-full text-sm font-medium mb-6">
+          <span class="w-2 h-2 bg-primary-500 rounded-full animate-pulse"></span>
+          Community Research Survey
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight mb-6">
+          Help Build an ADHD Tool<br />
+          <span class="text-primary-600">That Actually Works</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+          We're designing an ADHD support tool from scratch &mdash; built by people with ADHD,
+          for people with ADHD. Before we build anything, we want to hear from you.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="/survey" class="btn-primary text-lg">
+            Take the 5-Minute Survey
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Problem -->
+  <section class="py-16 sm:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="card">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-6">
+          The Problem With Most ADHD Tools
+        </h2>
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div class="flex gap-3">
+            <span class="text-red-400 text-xl mt-0.5 shrink-0">&times;</span>
+            <div>
+              <p class="font-medium text-slate-900">They assume calm is the goal</p>
+              <p class="text-sm text-slate-500 mt-1">For many ADHD people, the nervous system doesn't downshift. Designing for calm creates anxiety.</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-red-400 text-xl mt-0.5 shrink-0">&times;</span>
+            <div>
+              <p class="font-medium text-slate-900">They default to public accountability</p>
+              <p class="text-sm text-slate-500 mt-1">Declaring intentions mid-task introduces rejection risk and avoidance loops.</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-red-400 text-xl mt-0.5 shrink-0">&times;</span>
+            <div>
+              <p class="font-medium text-slate-900">They interrupt hyperfocus</p>
+              <p class="text-sm text-slate-500 mt-1">Forced breaks destroy the most productive state an ADHD brain enters.</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-red-400 text-xl mt-0.5 shrink-0">&times;</span>
+            <div>
+              <p class="font-medium text-slate-900">They measure feelings, not output</p>
+              <p class="text-sm text-slate-500 mt-1">"Do you feel regulated?" is not useful. "Did it get shipped?" is.</p>
+            </div>
+          </div>
+        </div>
+        <p class="text-slate-600 mt-6 pt-6 border-t border-slate-100">
+          People download these apps, use them for a week, and abandon them. Not because they lack discipline.
+          Because the tools make things harder.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We're Building -->
+  <section class="py-16 sm:py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-4 text-center">
+        What We're Building Instead
+      </h2>
+      <p class="text-lg text-slate-600 text-center max-w-2xl mx-auto mb-12">
+        An AI-driven support tool that helps ADHD people ship work with less friction.
+        On-demand. Private. No shame.
+      </p>
+      <div class="grid sm:grid-cols-3 gap-6">
+        <div class="card text-center">
+          <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <span class="text-primary-600 text-2xl">&#9881;</span>
+          </div>
+          <h3 class="font-semibold text-slate-900 mb-2">Designed With You</h3>
+          <p class="text-sm text-slate-500">Built by people with ADHD. Every feature pressure-tested against lived experience.</p>
+        </div>
+        <div class="card text-center">
+          <div class="w-12 h-12 bg-accent-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <span class="text-accent-600 text-2xl">&#9650;</span>
+          </div>
+          <h3 class="font-semibold text-slate-900 mb-2">Traction, Not Tracking</h3>
+          <p class="text-sm text-slate-500">Helps you start and ship. No gamification, no streaks, no guilt when you skip a day.</p>
+        </div>
+        <div class="card text-center">
+          <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <span class="text-green-600 text-2xl">&#9673;</span>
+          </div>
+          <h3 class="font-semibold text-slate-900 mb-2">Research-Backed</h3>
+          <p class="text-sm text-slate-500">Anonymized behavioral data contributes to ADHD research. Your use helps everyone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design Principles -->
+  <section class="py-16 sm:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-8 text-center">
+        Design Principles
+      </h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-100">
+          <span class="text-primary-500 mt-0.5">&#10003;</span>
+          <p class="text-slate-700">Never assumes calm as the goal</p>
+        </div>
+        <div class="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-100">
+          <span class="text-primary-500 mt-0.5">&#10003;</span>
+          <p class="text-slate-700">Protects hyperfocus instead of interrupting it</p>
+        </div>
+        <div class="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-100">
+          <span class="text-primary-500 mt-0.5">&#10003;</span>
+          <p class="text-slate-700">Private by default &mdash; no public accountability required</p>
+        </div>
+        <div class="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-100">
+          <span class="text-primary-500 mt-0.5">&#10003;</span>
+          <p class="text-slate-700">Measures output, not feelings</p>
+        </div>
+        <div class="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-100">
+          <span class="text-primary-500 mt-0.5">&#10003;</span>
+          <p class="text-slate-700">Lets the ADHD person define "better"</p>
+        </div>
+        <div class="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-100">
+          <span class="text-primary-500 mt-0.5">&#10003;</span>
+          <p class="text-slate-700">Separates your goals from your loved ones' goals</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why This Survey -->
+  <section class="py-16 sm:py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-6">
+        Why This Survey
+      </h2>
+      <p class="text-lg text-slate-600 leading-relaxed mb-4">
+        Before we write a single line of code, we want to know: What do <em>you</em> actually need?
+        What have you tried? What made it worse?
+      </p>
+      <p class="text-lg text-slate-600 leading-relaxed mb-10">
+        Your answers will directly shape what gets built &mdash; and what doesn't.
+        No frameworks will be forced on you.
+      </p>
+      <a href="/survey" class="btn-primary text-lg">
+        Take the 5-Minute Survey
+      </a>
+    </div>
+  </section>
+
+  <!-- Who + Privacy -->
+  <section class="py-16 sm:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="grid sm:grid-cols-2 gap-8">
+        <div class="card">
+          <h3 class="font-serif text-xl font-bold text-slate-900 mb-3">Who We Are</h3>
+          <p class="text-slate-600">
+            <strong>Bert Carroll</strong> &mdash; Ask the Human LLC. Builder, ADHD brain,
+            tired of tools that don't get it. This project exists because the existing options
+            keep failing the people they claim to help.
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="font-serif text-xl font-bold text-slate-900 mb-3">Privacy</h3>
+          <p class="text-slate-600">
+            Anonymous by default. We don't track you beyond what you tell us.
+            Email is optional and only used to notify you when there's something to test.
+            No data is sold. Ever.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

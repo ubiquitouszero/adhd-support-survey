@@ -1,0 +1,327 @@
+---
+import Layout from '../components/Layout.astro';
+import { SECTIONS, QUESTIONS, getQuestionsForSection } from '../lib/survey-data';
+---
+
+<Layout title="ADHD Community Survey" description="Help us understand what ADHD people actually need from a support tool.">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- Progress Bar (sticky) -->
+    <div class="sticky top-[65px] z-40 bg-slate-50/95 backdrop-blur-sm pb-4 -mx-4 px-4 sm:-mx-6 sm:px-6">
+      <div class="flex items-center justify-between text-sm text-slate-500 mb-2">
+        <span id="progress-text">0 of 16 answered</span>
+        <span id="section-text">Section 1 of 5</span>
+      </div>
+      <div class="w-full bg-slate-200 rounded-full h-2">
+        <div id="progress-bar" class="bg-primary-600 h-2 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <form id="survey-form" class="space-y-10">
+
+      {SECTIONS.map((section) => (
+        <div class="space-y-6" data-section={section.number}>
+          <div class="border-b border-slate-200 pb-4">
+            <h2 class="font-serif text-2xl font-bold text-slate-900">
+              {section.title}
+            </h2>
+          </div>
+
+          {getQuestionsForSection(section.number).map((q) => (
+            <div class="card" data-question={q.id} data-required={q.required}>
+
+              <label class="block text-base font-medium text-slate-900 mb-4">
+                {q.text}
+                {q.required && <span class="text-red-400 ml-1">*</span>}
+              </label>
+
+              {/* Single select (radio) */}
+              {q.type === 'single' && q.options && (
+                <div class="space-y-2">
+                  {q.options.map((opt) => (
+                    <label class="flex items-center gap-3 p-3 rounded-xl border-2 border-slate-100 hover:border-primary-200 cursor-pointer transition-all has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50">
+                      <input
+                        type="radio"
+                        name={q.id}
+                        value={opt.value}
+                        class="w-4 h-4 text-primary-600 focus:ring-primary-500"
+                      />
+                      <span class="text-slate-700">{opt.label}</span>
+                    </label>
+                  ))}
+                </div>
+              )}
+
+              {/* Multi select (checkbox) */}
+              {(q.type === 'multi' || q.type === 'multi-limit') && q.options && (
+                <div class="space-y-2" data-max={q.maxSelections || undefined}>
+                  {q.options.map((opt) => (
+                    <label class="flex items-center gap-3 p-3 rounded-xl border-2 border-slate-100 hover:border-primary-200 cursor-pointer transition-all has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50">
+                      <input
+                        type="checkbox"
+                        name={q.id}
+                        value={opt.value}
+                        class="w-4 h-4 text-primary-600 rounded focus:ring-primary-500"
+                      />
+                      <span class="text-slate-700">{opt.label}</span>
+                    </label>
+                  ))}
+                  {q.type === 'multi-limit' && (
+                    <p class="text-sm text-slate-400 mt-2" data-limit-msg={q.id}>
+                      Select up to {q.maxSelections}
+                    </p>
+                  )}
+                  {/* Other option */}
+                  <div class="mt-2">
+                    <label class="flex items-center gap-3 p-3 rounded-xl border-2 border-slate-100 hover:border-primary-200 cursor-pointer transition-all has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50">
+                      <input
+                        type="checkbox"
+                        name={q.id}
+                        value="other"
+                        class="w-4 h-4 text-primary-600 rounded focus:ring-primary-500"
+                        data-other-toggle={q.id}
+                      />
+                      <span class="text-slate-700">Other</span>
+                    </label>
+                    <input
+                      type="text"
+                      name={`${q.id}_other`}
+                      placeholder="Please specify..."
+                      class="input-field mt-2 hidden"
+                      data-other-input={q.id}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Text input */}
+              {q.type === 'text' && (
+                <textarea
+                  name={q.id}
+                  placeholder={q.placeholder || ''}
+                  rows={4}
+                  class="input-field resize-none"
+                  maxlength={1000}
+                ></textarea>
+              )}
+            </div>
+          ))}
+        </div>
+      ))}
+
+      <!-- Email capture -->
+      <div class="card border-primary-200 bg-primary-50/30">
+        <h3 class="font-serif text-xl font-bold text-slate-900 mb-2">
+          Want to know what we build?
+        </h3>
+        <p class="text-slate-600 mb-4 text-sm">
+          Optional. We'll only email you when there's something to test. No spam, no newsletter.
+        </p>
+        <input
+          type="email"
+          name="email"
+          placeholder="your@email.com"
+          class="input-field"
+        />
+      </div>
+
+      <!-- Submit -->
+      <div class="text-center space-y-4">
+        <p id="completion-notice" class="text-sm text-slate-400">
+          Please answer all required questions to submit.
+        </p>
+        <button
+          type="submit"
+          id="submit-btn"
+          disabled
+          class="btn-primary text-lg w-full sm:w-auto opacity-50 cursor-not-allowed transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Submit Survey
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    import { supabase } from '../lib/supabase';
+
+    const form = document.getElementById('survey-form') as HTMLFormElement;
+    const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+    const progressBar = document.getElementById('progress-bar') as HTMLDivElement;
+    const progressText = document.getElementById('progress-text') as HTMLSpanElement;
+    const completionNotice = document.getElementById('completion-notice') as HTMLParagraphElement;
+
+    const REQUIRED_IDS = ['has_adhd', 'hardest_parts', 'most_useful', 'notification_pref', 'research_comfort'];
+    const TOTAL_QUESTIONS = 16;
+    const startTime = Date.now();
+
+    // Track which questions are answered
+    function countAnswered(): number {
+      const formData = new FormData(form);
+      const answered = new Set<string>();
+      for (const [key] of formData.entries()) {
+        const baseKey = key.replace('_other', '');
+        answered.add(baseKey);
+      }
+      // Don't count email
+      answered.delete('email');
+      return answered.size;
+    }
+
+    function checkRequired(): boolean {
+      const formData = new FormData(form);
+      return REQUIRED_IDS.every(id => {
+        const values = formData.getAll(id);
+        return values.length > 0 && values.some(v => v !== '');
+      });
+    }
+
+    function updateProgress() {
+      const answered = countAnswered();
+      const pct = Math.round((answered / TOTAL_QUESTIONS) * 100);
+      progressBar.style.width = `${pct}%`;
+      progressText.textContent = `${answered} of ${TOTAL_QUESTIONS} answered`;
+
+      const allRequired = checkRequired();
+      submitBtn.disabled = !allRequired;
+
+      if (allRequired) {
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        completionNotice.textContent = 'Ready to submit!';
+        completionNotice.classList.remove('text-slate-400');
+        completionNotice.classList.add('text-primary-600');
+      } else {
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        completionNotice.textContent = 'Please answer all required questions to submit.';
+        completionNotice.classList.add('text-slate-400');
+        completionNotice.classList.remove('text-primary-600');
+      }
+    }
+
+    // Multi-select limit enforcement
+    document.querySelectorAll<HTMLDivElement>('[data-max]').forEach(container => {
+      const max = parseInt(container.dataset.max || '99');
+      container.addEventListener('change', () => {
+        const checked = container.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:checked');
+        if (checked.length >= max) {
+          container.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:not(:checked)').forEach(cb => {
+            cb.disabled = true;
+            const label = cb.closest('label');
+            if (label) label.classList.add('opacity-40');
+          });
+        } else {
+          container.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach(cb => {
+            cb.disabled = false;
+            const label = cb.closest('label');
+            if (label) label.classList.remove('opacity-40');
+          });
+        }
+      });
+    });
+
+    // "Other" toggle
+    document.querySelectorAll<HTMLInputElement>('[data-other-toggle]').forEach(toggle => {
+      toggle.addEventListener('change', () => {
+        const qId = toggle.dataset.otherToggle;
+        const input = document.querySelector<HTMLInputElement>(`[data-other-input="${qId}"]`);
+        if (input) {
+          input.classList.toggle('hidden', !toggle.checked);
+          if (!toggle.checked) input.value = '';
+        }
+      });
+    });
+
+    // Update section indicator on scroll
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const sectionNum = (entry.target as HTMLElement).dataset.section;
+            const sectionText = document.getElementById('section-text');
+            if (sectionText && sectionNum) {
+              sectionText.textContent = `Section ${sectionNum} of 5`;
+            }
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    document.querySelectorAll('[data-section]').forEach(el => observer.observe(el));
+
+    // Track progress on any input change
+    form.addEventListener('change', updateProgress);
+    form.addEventListener('input', updateProgress);
+
+    // Submit
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      const formData = new FormData(form);
+      const responses: Record<string, string | string[]> = {};
+
+      // Collect all responses
+      const processedKeys = new Set<string>();
+      for (const [key] of formData.entries()) {
+        if (processedKeys.has(key)) continue;
+        const values = formData.getAll(key).map(v => v.toString()).filter(v => v !== '');
+        if (values.length === 0) continue;
+
+        // Check if this is a multi-select
+        const input = form.querySelector<HTMLInputElement>(`[name="${key}"]`);
+        if (input && input.type === 'checkbox') {
+          responses[key] = values;
+        } else {
+          responses[key] = values[0];
+        }
+        processedKeys.add(key);
+      }
+
+      const completionTime = Math.round((Date.now() - startTime) / 1000);
+      const urlParams = new URLSearchParams(window.location.search);
+
+      const payload = {
+        has_adhd: responses.has_adhd || null,
+        diagnosis_timing: responses.diagnosis_timing || null,
+        medicated: responses.medicated || null,
+        gender: responses.gender || null,
+        age_range: responses.age_range || null,
+        responses: responses,
+        make_easier: responses.make_easier || null,
+        anything_else: responses.anything_else || null,
+        email: responses.email || null,
+        completion_time_seconds: completionTime,
+        referrer: document.referrer || null,
+        utm_source: urlParams.get('utm_source'),
+        utm_medium: urlParams.get('utm_medium'),
+        utm_campaign: urlParams.get('utm_campaign'),
+        user_agent: navigator.userAgent,
+      };
+
+      try {
+        if (supabase) {
+          const { error } = await supabase.from('adhd_survey_responses').insert(payload);
+          if (error) throw error;
+        } else {
+          // No Supabase configured — store locally as fallback
+          const existing = JSON.parse(localStorage.getItem('adhd_survey_responses') || '[]');
+          existing.push({ ...payload, id: crypto.randomUUID(), created_at: new Date().toISOString() });
+          localStorage.setItem('adhd_survey_responses', JSON.stringify(existing));
+        }
+
+        // Store for thank you page
+        sessionStorage.setItem('adhd_survey_submitted', 'true');
+        sessionStorage.setItem('adhd_survey_time', completionTime.toString());
+        window.location.href = '/thanks';
+      } catch (err) {
+        console.error('Submission error:', err);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Survey';
+        completionNotice.textContent = 'Something went wrong. Please try again.';
+        completionNotice.classList.add('text-red-500');
+      }
+    });
+  </script>
+</Layout>
