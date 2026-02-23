@@ -122,7 +122,7 @@ export const QUESTIONS: SurveyQuestion[] = [
       { value: 'starting', label: 'Starting tasks I know I need to do' },
       { value: 'finishing', label: "Finishing tasks I've already started" },
       { value: 'deadlines', label: 'Managing deadlines' },
-      { value: 'relationships', label: 'Relationship friction from missed commitments' },
+      { value: 'relationships', label: 'Relationship problems from missed commitments' },
       { value: 'switching', label: 'Switching between tasks without losing track' },
       { value: 'overwhelmed', label: 'Feeling overwhelmed by too many things at once' },
       { value: 'energy', label: 'Energy crashes after forcing myself to focus' },
